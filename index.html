@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f2b">
+<title>Scouts Trail</title>
+<style>
+:root{--green:#173f2b;--green2:#24563a;--gold:#e5b94f;--cream:#f5f3e9;--ink:#202a22;--muted:#667367;--card:#fff;--line:#dfe5dc}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:24px 20px 20px;border-bottom:5px solid var(--gold)}
+.head{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px}.logo{font-size:30px}.brand h1{margin:0;font-size:25px;letter-spacing:.3px}.brand p{margin:3px 0 0;color:#d6e4d6;font-size:13px}
+main{max-width:1050px;margin:24px auto;padding:0 18px 40px}.welcome h2{margin:0 0 6px;font-size:27px}.welcome p{margin:0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}nav button{border:1px solid var(--line);background:white;color:var(--green);padding:10px 15px;border-radius:9px;font-weight:650;cursor:pointer}nav button.active,nav button:hover{background:var(--green);color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat,.panel,.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.stat strong{display:block;font-size:27px;color:var(--green)}.stat span{font-size:13px;color:var(--muted)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}.section-title h3{margin:0;font-size:19px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.tile h4{margin:0 0 7px}.tile p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;margin-top:12px;background:#edf3e9;color:var(--green);padding:5px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.progress{height:9px;background:#e6e9e2;border-radius:99px;overflow:hidden;margin:12px 0 5px}.progress div{height:100%;background:var(--gold);width:0}
+label.req{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}label.req:last-child{border:0}input[type=checkbox]{accent-color:var(--green);margin-top:4px;width:17px;height:17px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit;margin:8px 0}textarea{min-height:120px;resize:vertical}.btn{background:var(--green);color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}.hint{font-size:12px;color:var(--muted);margin-top:14px}
+.page{display:none}.page.active{display:block}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:650px){.head{align-items:flex-start}.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.welcome h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><div class="logo" aria-hidden="true">⚜️</div><div><h1>Scouts Trail</h1><p>Your path to adventure and advancement</p></div></div><span style="font-size:13px;color:#e6d39b">Scout Advancement Tracker</span></div></header>
+<main>
+<div class="welcome"><h2>Welcome back, Scout!</h2><p>Keep track of your progress, experiences, and next adventures.</p></div>
+<nav aria-label="Main navigation">
+<button class="active" data-page="dashboard">Dashboard</button><button data-page="ranks">Ranks</button><button data-page="badges">Merit Badges</button><button data-page="logs">Adventure Log</button><button data-page="journal">Journal</button>
+</nav>
+<section id="dashboard" class="page active">
+<div class="stats"><div class="stat"><strong id="rankStat">Tenderfoot</strong><span>Current rank</span></div><div class="stat"><strong id="reqStat">0%</strong><span>Rank requirements checked</span></div><div class="stat"><strong id="badgeStat">0</strong><span>Merit badges in progress</span></div></div>
+<div class="section-title"><h3>Your advancement trail</h3></div>
+<div class="grid"><div class="tile"><h4>⚜️ Rank advancement</h4><p>Work through rank requirements one step at a time.</p><span class="tag">Tenderfoot → Second Class → First Class</span></div><div class="tile"><h4>🏕️ Outdoor adventures</h4><p>Record camping, hiking, service, and other Scout experiences.</p><span class="tag">Adventure log</span></div><div class="tile"><h4>📘 Merit badges</h4><p>Keep a list of badges you're working on and what remains.</p><span class="tag">Badge tracker</span></div><div class="tile"><h4>📝 Scout journal</h4><p>Capture reflections, goals, and things you've learned.</p><span class="tag">Your notes</span></div></div>
+<p class="hint">Prototype: checklist changes and journal notes are saved only in this browser on this device. This demo has no account or cloud sync. Avoid entering sensitive personal information.</p>
+</section>
+<section id="ranks" class="page"><div class="panel"><h3>Rank Requirements</h3><p>Starter checklist for Tenderfoot. Replace or verify these with the current official requirements and your Scout leader.</p><div id="rankList"></div><div class="progress"><div id="rankProgress"></div></div><small id="rankCount"></small></div></section>
+<section id="badges" class="page"><div class="panel"><h3>Merit Badge Tracker</h3><p>Add badges you're working on. This is a personal tracking list, not an official sign-off record.</p><form id="badgeForm"><input id="badgeName" type="text" placeholder="Merit badge name (e.g. Camping)" required><button class="btn">Add badge</button></form><div id="badgeList"></div></div></section>
+<section id="logs" class="page"><div class="panel"><h3>Adventure Log</h3><p>Record a campout, hike, service project, or other Scout activity.</p><form id="logForm"><input id="logTitle" type="text" placeholder="Activity title" required><input id="logDate" type="text" placeholder="Date (e.g. Dec 20, 2026)"><textarea id="logNotes" placeholder="What did you do? What did you learn?"></textarea><button class="btn">Save activity</button></form><div id="logList"></div></div></section>
+<section id="journal" class="page"><div class="panel"><h3>Scout Journal</h3><p>Write a reflection or goal. Saved in this browser only.</p><textarea id="journalText" placeholder="Today I learned..."></textarea><button class="btn" id="saveJournal">Save journal</button><p id="journalStatus" class="hint"></p></div></section>
+</main><footer>Scouts Trail · A Scout advancement companion · Unofficial tool</footer>
+<script>
+const reqs=["Explain the Scout Oath, Scout Law, Scout motto, and Scout slogan.","Describe the patrol method and your patrol's organization.","Demonstrate the Scout sign, salute, and handshake.","Show how to tie and use a square knot.","Explain basic first aid and emergency preparedness.","Participate in a troop or patrol activity and reflect on teamwork."];
+const key="scoutsTrailDemoV1";let data={checks:[],badges:[],logs:[],journal:""};try{data={...data,...JSON.parse(localStorage.getItem(key)||"{}")}}catch(e){}
+function save(){localStorage.setItem(key,JSON.stringify(data));updateStats()}
+function renderReqs(){document.getElementById("rankList").innerHTML=reqs.map((r,i)=>'<label class="req"><input type="checkbox" data-req="'+i+'" '+(data.checks.includes(i)?"checked":"")+'><span>'+r+'</span></label>').join("");document.querySelectorAll("[data-req]").forEach(c=>c.addEventListener("change",()=>{let i=+c.dataset.req;data.checks=c.checked?[...new Set([...data.checks,i])]:data.checks.filter(x=>x!==i);save();renderReqs()}))}
+function updateStats(){let pct=Math.round(data.checks.length/reqs.length*100);document.getElementById("reqStat").textContent=pct+"%";document.getElementById("rankProgress").style.width=pct+"%";document.getElementById("rankCount").textContent=data.checks.length+" of "+reqs.length+" demo checklist items checked";document.getElementById("badgeStat").textContent=data.badges.length}
+function renderBadges(){document.getElementById("badgeList").innerHTML=data.badges.map((b,i)=>'<label class="req"><input type="checkbox" data-badge="'+i+'" '+(b.done?"checked":"")+'><span>'+escapeHtml(b.name)+(b.done?" — completed":" — in progress")+'</span><button type="button" data-delbadge="'+i+'" style="margin-left:auto">Remove</button></label>').join("");document.querySelectorAll("[data-badge]").forEach(c=>c.addEventListener("change",()=>{data.badges[+c.dataset.badge].done=c.checked;save();renderBadges()}));document.querySelectorAll("[data-delbadge]").forEach(c=>c.addEventListener("click",()=>{data.badges.splice(+c.dataset.delbadge,1);save();renderBadges()}))}
+function renderLogs(){document.getElementById("logList").innerHTML=data.logs.map(l=>'<div class="tile" style="margin-top:12px"><h4>'+escapeHtml(l.title)+'</h4><p>'+escapeHtml(l.date)+'</p><p>'+escapeHtml(l.notes)+'</p></div>').join("")}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===b.dataset.page))}));
+document.getElementById("badgeForm").addEventListener("submit",e=>{e.preventDefault();data.badges.push({name:document.getElementById("badgeName").value.trim(),done:false});document.getElementById("badgeName").value="";save();renderBadges()});
+document.getElementById("logForm").addEventListener("submit",e=>{e.preventDefault();data.logs.unshift({title:document.getElementById("logTitle").value,date:document.getElementById("logDate").value,notes:document.getElementById("logNotes").value});e.target.reset();save();renderLogs()});
+document.getElementById("saveJournal").addEventListener("click",()=>{data.journal=document.getElementById("journalText").value;save();document.getElementById("journalStatus").textContent="Saved in this browser."});
+document.getElementById("journalText").value=data.journal;renderReqs();renderBadges();renderLogs();updateStats();
+</script>
+</body></html>
